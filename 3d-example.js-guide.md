@@ -8,7 +8,7 @@ imuConnection.onSensorData((device) => {
 });
 ```
 
-configures the IMU connection software so that whenever new data is received, it this function runs:
+configures the IMU connection software so that whenever new data is received, it this:
 
 ```javascript
 (device) => {
@@ -16,15 +16,11 @@ configures the IMU connection software so that whenever new data is received, it
 }
 ```
 
-therefore this code:
+is run in a context where `device` whose properties describes the device and its sensor values.
 
-```javascript
-sensorData = device.data
-```
+See [this page](https://github.com/osteele/imu-client-examples/wiki/sensor-data) for documentation of the values of `sensorData`. 
 
-is run in a context where `device` has a value that is a [JavaScript Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects) (also see [this page](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Basics)) whose properties describes the device and its sensor values.
-
-Since this codes sets the global variable `sensorData`, code anywhere else in the program – for example, code in the `draw` function – can read the value of this variable.
+This code assigns a value to `sensorData`, which is a global variable. Code anywhere else in the program – for example, in the `draw` function – can read the value of this variable.
 
 `draw` can be called before any sensor data is received. In this case the value of `sensorData` will be the special JavaScript value [`undefined`](https://developer.mozilla.org/en-US/docs/Glossary/undefined). It would in that case be an error to reference its properties, for example `sensorData.euler`. You can use an `if` statement to "guard" against this condition:
 
