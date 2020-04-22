@@ -1,0 +1,3 @@
+`3d-example.js` is a simpler program; `3d-model.js` does more.
+
+`3d-example.js` was designed to be easier to understand. It is better to start with this code. You may run `3d-model.html` (which uses the code in `3d-model.js`), to see if there is any functionality from the more complicated program that want to use and understand. Also, you can study the code in `3d-model.js` for ideas and techniques.
